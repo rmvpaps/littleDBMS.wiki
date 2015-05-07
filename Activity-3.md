@@ -43,7 +43,7 @@ returns 1 or 0 for success/failure
    
 
 ### snippet for storerecord
-
+[snippet](https://github.com/rmvpaps/littleDBMS/blob/master/storage.c))
 **Extra**
 
 - Create functions to delete page - you might have to introduce a free page list because deletion may not be sequntial as adding pages.
