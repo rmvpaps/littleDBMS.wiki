@@ -9,9 +9,9 @@ Page size:10 slots -> 2500B
 In this design we have our entire database in a single file. In first phase we will not be having a buffer between persistent storage and our data, we will directly read from disk. But for future requirements, we will divide the file into pages and assign slots in pages. 
 
 At this stage we will not be having a separate catalog file, we can keep this data in memory as global variables.
-next free page
-current database
-next free slot
+- next free page
+- current database
+- next free slot
 
 The functions that we will be providing as part of activity are given below
 
@@ -43,7 +43,18 @@ returns 1 or 0 for success/failure
    
 
 ### snippet for storerecord
-[snippet](https://github.com/rmvpaps/littleDBMS/blob/master/storage.c))
+    //Store data into given slot
+    int storerecord(int pgno, int slotno, char *temp)
+    {
+	    int location;
+	    char buffer[SLOTSIZE];
+	    location = (pgno * PGSIZE) * SLOTSIZE + slotno * SLOTSIZE;
+	    //ddb is the file pointer to database file
+	    fseek(ddb, location, SEEK_SET);
+	    strcpy(buffer,temp);
+	    fwrite(buffer,1,SLOTSIZE,ddb);
+    }
+
 **Extra**
 
 - Create functions to delete page - you might have to introduce a free page list because deletion may not be sequntial as adding pages.
