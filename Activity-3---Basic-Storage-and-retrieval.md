@@ -19,26 +19,26 @@ The functions that we will be providing as part of activity are given below
 creates a new file in system for database
 
 **- get new page(pagelist)**
-returns a new page number
-increments nextfreepage
+returns a new page number;
+increments nextfreepage;
 adds new page to given pagelist
 
 **- storerecord(page number, slot number, data)**
-Stores the given data as record in the given slot in current database file
+Stores the given data as record in the given slot in current database file;
 returns 1 or 0 for success/failure
 
 **- readrecord(page number, slot number, data)**
-Reads a record from given slot in current database file and populates data
+Reads a record from given slot in current database file and populates data;
 returns 1 or 0 for success/failure
 
 **- storerecordrange(page number, slot number, number of slots, data array)**
-Stores the given data as record in the given slot range in current database file
-if page over, get newpage and adds to new page
+Stores the given data as record in the given slot range in current database file;
+if page over, get newpage and adds to new page;
 returns 1 or 0 for success/failure
 
 **- storerecordrange(page number, slot number, number of slots, data array)**
-Stores the given data as record in the given slot range in current database file
-if page over, get nextpage from page list till all data read to data array
+Stores the given data as record in the given slot range in current database file;
+if page over, get nextpage from page list till all data read to data array;
 returns 1 or 0 for success/failure
    
 
