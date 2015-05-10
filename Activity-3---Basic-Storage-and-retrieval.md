@@ -1,4 +1,4 @@
-# Activity 3
+# Activity 3 -Basic Storage and retrieval
 
 In this section, we will build a simple storage manager for our littleDBMS.
 Please refresh on storage techniques like heap file storage, Btree storage etc. by reading chapter on storage of records in database. 
