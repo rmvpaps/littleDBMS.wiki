@@ -25,21 +25,21 @@ adds new page to given pagelist
 
 **- storerecord(page number, slot number, data)**
 Stores the given data as record in the given slot in current database file;
-returns 1 or 0 for success/failure
+returns 0 or -1 or -2 for success/failure/overflow
 
 **- readrecord(page number, slot number, data)**
 Reads a record from given slot in current database file and populates data;
-returns 1 or 0 for success/failure
+returns 0 or -1 or -2 for success/failure/overflow
 
-**- storerecordrange(page number, slot number, number of slots, data array)**
+**- storerecordrange(page number, slot number, &number of slots, data array)**
 Stores the given data as record in the given slot range in current database file;
-if page over, get newpage and adds to new page;
-returns 1 or 0 for success/failure
+if page over, update number of slots with no of records written;
+returns 0 or -1 or -2 for success/failure/overflow
 
-**- storerecordrange(page number, slot number, number of slots, data array)**
+**- readrecordrange(page number, slot number, &number of slots, data array)**
 Stores the given data as record in the given slot range in current database file;
-if page over, get nextpage from page list till all data read to data array;
-returns 1 or 0 for success/failure
+if page over, update number of slots with no of records read;
+returns 0 or -1 or -2 for success/failure/overfow
    
 
 ### snippet for storerecord
@@ -57,6 +57,6 @@ returns 1 or 0 for success/failure
 
 **Extra**
 
-- Create functions to delete page - you might have to introduce a free page list because deletion may not be sequntial as adding pages.
+- Create functions to delete page - you might have to introduce a free page list because deletion may not be sequential as adding pages.
 
 - Create functions to free slots - you might have to add a bit to detect if slot is free or used. Or keep a list of free slots in each page.
