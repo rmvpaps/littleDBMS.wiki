@@ -6,3 +6,4 @@ We will now come up with an architecture for our littleDBMS. This architecture w
 
 
 Diagram 1
+![](https://lh6.googleusercontent.com/YqjNYfKy4W5xvFi3R3MquKTqKusZyMQzDijoRuywyJdX4b-0FxtFzdMOVHKDw-SlEqknTul-sejlg90=w1196-h777)
